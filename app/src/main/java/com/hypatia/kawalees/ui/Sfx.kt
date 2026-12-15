@@ -48,7 +48,7 @@ object Sfx {
         return ShortArray(n) { (buf[it].coerceIn(-1.0, 1.0) * 32767).toInt().toShort() }
     }
 
-    private fun swoosh(): ShortArray {
+    private fun swooshBuf(): ShortArray {
         val n = (1.4 * SR).toInt()
         val noise = DoubleArray(n)
         val r = Random(7)
@@ -76,7 +76,7 @@ object Sfx {
         "edit" -> synth(listOf(T(880.0, 880.0, 0.06, vol = 0.08)))
         "person" -> synth(listOf(523.0, 659.0, 784.0).mapIndexed { i, f -> T(f, f, 0.25, i * 0.07, 0.12) })
         "note" -> synth(listOf(T(392.0, 587.0, 0.2, vol = 0.12, tri = true)))
-        else -> swoosh()
+        else -> swooshBuf()
     }
 
     private fun play(k: String) {
